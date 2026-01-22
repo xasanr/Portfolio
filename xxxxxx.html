@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0e0e0e;
+  color: #fff;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatImg {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+header {
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header .logo { font-weight: bold; letter-spacing: 2px; }
+header a { color: #ccc; margin-left: 15px; text-decoration: none; }
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 40px 30px;
+}
+.hero .text { width: 100%; animation: fadeUp 1s ease; }
+.hero h1 { font-size: 42px; margin-bottom: 15px; }
+.hero p { color: #aaa; }
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero .image {
+  width: 100%;
+  text-align: center;
+  margin-top: 30px;
+}
+.hero .image img {
+  max-width: 260px;
+  border-radius: 12px;
+  animation: floatImg 3s ease-in-out infinite;
+  box-shadow: 0 10px 30px rgba(0,0,0,.7);
+}
+
+.section { padding: 40px 30px; background: #141414; }
+
+.card {
+  background: #1c1c1c;
+  padding: 20px;
+  margin-top: 20px;
+  animation: fadeUp 1s ease;
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 20px 40px rgba(0,0,0,.6);
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PORTFOLIO</div>
+  <div>
+    <a href="#about" onclick="scrollToId('about');return false;">About</a>
+    <a href="#works" onclick="scrollToId('works');return false;">Works</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="text">
+    <h1>Photographer</h1>
+    <p>Creative designer & photographer. Zamonaviy va minimal dizayn.</p>
+    <a href="#about" class="btn" onclick="scrollToId('about');return false;">Discover</a>
+  </div>
+
+  <div class="image">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Portrait_Placeholder.png">
+  </div>
+</div>
+
+<div id="about" class="section">
+  <h2>About Me</h2>
+  <div class="card">
+    Bu yerda o‘zingiz haqingizda ma’lumot yozishingiz mumkin.
+  </div>
+</div>
+
+<div id="works" class="section">
+  <h2>Latest Works</h2>
+  <div class="card" onclick="openModal(this)">Ish 1</div>
+  <div class="card" onclick="openModal(this)">Ish 2</div>
+  <div class="card" onclick="openModal(this)">Ish 3</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+  <img id="modalImg">
+</div>
+
+<script>
+// ES5 smooth scroll
+function scrollToId(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var target=el.offsetTop,start=window.pageYOffset,change=target-start,t=0;
+  var step=20,d=400;
+  function ease(t,b,c,d){
+    t/=d/2;if(t<1)return c/2*t*t+b;
+    t--;return -c/2*(t*(t-2)-1)+b;
+  }
+  function anim(){
+    t+=step;
+    window.scrollTo(0,ease(t,start,change,d));
+    if(t<d)setTimeout(anim,step);
+  }
+  anim();
+}
+
+// MODAL (ES5)
+function openModal(el){
+  var modal=document.getElementById('modal');
+  var img=document.getElementById('modalImg');
+  img.src='https://upload.wikimedia.org/wikipedia/commons/9/9a/Portrait_Placeholder.png';
+  modal.style.display='flex';
+}
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+}
+</script>
+
+</body>
+</html>
